@@ -64,7 +64,35 @@ const markers=[];for(let i=0;i<5;i++){let a=i*1.256,r=58+rand()*35,x=Math.cos(a)
 const crystals=[];const crystalMat=new THREE.MeshStandardMaterial({color:0x8fffe0,emissive:0x21bda0,emissiveIntensity:1.5,metalness:.35,roughness:.2});
 for(let i=0;i<8;i++){let a=i*2.399,r=35+rand()*80,x=Math.cos(a)*r,z=Math.sin(a)*r-15;let c=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),crystalMat);c.position.set(x,terrainHeight(x,z)+1.5,z);c.castShadow=true;scene.add(c);crystals.push({mesh:c,taken:false})}
 
-const avatar=new THREE.Group();const skin=mat(0xb77e5c),cloth=mat(0x263e3b),pants=mat(0x28333a),boots=mat(0x191f20);function capsule(rad,len,material,x,y,z){let o=new THREE.Mesh(new THREE.CapsuleGeometry(rad,len,4,8),material);o.position.set(x,y,z);o.castShadow=true;avatar.add(o);return o}const torso=capsule(.48,.8,cloth,0,1.65,0);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),skin);head.position.y=2.55;head.castShadow=true;avatar.add(head);const pack=new THREE.Mesh(new THREE.BoxGeometry(.65,.75,.28),mat(0x57452f));pack.position.set(0,1.75,-.45);avatar.add(pack);const legs=[];for(let s of [-1,1]){legs.push(capsule(.19,.75,pants,s*.24,.65,0));const boot=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.5),boots);boot.position.set(s*.24,.18,.1);avatar.add(boot)}const arms=[];for(let s of [-1,1])arms.push(capsule(.16,.62,skin,s*.58,1.65,0));avatar.position.set(0,terrainHeight(0,0),12);scene.add(avatar);
+// Detailed expedition character: shaped clothing, face, hair, layered limbs and gear.
+const avatar=new THREE.Group();
+const skin=mat(0x9b6245,.82),skinLight=mat(0xb87955,.8),cloth=mat(0x263f3b,.88),clothLight=mat(0x42645a,.9),pants=mat(0x28343a,.95),boots=mat(0x171f20,.85),hair=mat(0x171614,.95),strapMat=mat(0x9b8055,.9),eyeMat=mat(0x171b1b,.5);
+function humanMesh(geometry,material,parent,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(geometry,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function limb(parent,material,r1,r2,length,x,y,z){const o=humanMesh(new THREE.CapsuleGeometry((r1+r2)*.5,length,6,10),material,parent,x,y,z,r1/((r1+r2)*.5),1,r2/((r1+r2)*.5));return o}
+humanMesh(new THREE.CylinderGeometry(.36,.48,.83,12),cloth,avatar,0,1.62,0,1,1,.72);
+humanMesh(new THREE.SphereGeometry(.39,20,16),cloth,avatar,0,1.23,0,1,.62,.78);
+humanMesh(new THREE.BoxGeometry(.12,.82,.13),strapMat,avatar,.29,1.68,.13,.8,1,1);
+humanMesh(new THREE.BoxGeometry(.12,.82,.13),strapMat,avatar,-.29,1.68,.13,.8,1,1);
+humanMesh(new THREE.BoxGeometry(.52,.13,.1),clothLight,avatar,0,1.93,.28);
+humanMesh(new THREE.CylinderGeometry(.14,.16,.22,12),skin,avatar,0,2.13,0);
+const headGroup=new THREE.Group();headGroup.position.set(0,2.48,.015);avatar.add(headGroup);
+humanMesh(new THREE.SphereGeometry(.34,24,20),skin,headGroup,0,0,0,.88,1.12,.88);
+humanMesh(new THREE.SphereGeometry(.345,20,12,0,Math.PI*2,0,Math.PI*.57),hair,headGroup,0,.12,-.025,1,1,.98);
+humanMesh(new THREE.BoxGeometry(.25,.08,.12),hair,headGroup,0,.29,.14,1.15,.7,1);
+for(const side of [-1,1]){
+ humanMesh(new THREE.SphereGeometry(.075,12,10),skinLight,headGroup,side*.29,-.01,0,1,.9,.7);
+ humanMesh(new THREE.SphereGeometry(.035,10,8),eyeMat,headGroup,side*.13,.035,.286,.8,1,.55);
+ humanMesh(new THREE.SphereGeometry(.026,10,8),mat(0xf0dfc5),headGroup,side*.13,.044,.305,.7,1,.5);
+}
+humanMesh(new THREE.ConeGeometry(.065,.14,8),skinLight,headGroup,0,-.025,.31,1,1,.8);
+humanMesh(new THREE.BoxGeometry(.18,.035,.035),mat(0x4d2b24),headGroup,0,-.16,.286);
+const pack=new THREE.Group();avatar.add(pack);humanMesh(new THREE.BoxGeometry(.58,.72,.3),mat(0x57452f),pack,0,0,0);humanMesh(new THREE.BoxGeometry(.42,.18,.32),strapMat,pack,0,-.2,.015);pack.position.set(0,1.68,-.42);
+const legs=[],arms=[];
+for(const s of [-1,1]){
+ const leg=new THREE.Group();leg.position.set(s*.22,1.03,0);avatar.add(leg);limb(leg,pants,.19,.18,.55,0,-.31,0);humanMesh(new THREE.SphereGeometry(.18,14,12),pants,leg,0,-.62,0,1,.9,1);limb(leg,pants,.135,.14,.52,0,-.9,.015);humanMesh(new THREE.BoxGeometry(.31,.19,.48),boots,leg,0,-1.2,.12,1,1,1);humanMesh(new THREE.BoxGeometry(.32,.045,.49),mat(0x343b38),leg,0,-1.29,.12);legs.push(leg);
+ const arm=new THREE.Group();arm.position.set(s*.48,1.91,0);avatar.add(arm);limb(arm,cloth,.19,.16,.48,0,-.28,0);humanMesh(new THREE.SphereGeometry(.16,14,12),clothLight,arm,0,-.52,.005,1,.9,1);limb(arm,skin,.13,.12,.43,0,-.77,.025);humanMesh(new THREE.SphereGeometry(.14,14,12),skinLight,arm,0,-1.01,.045,1,.8,.9);arms.push(arm);
+}
+avatar.position.set(0,terrainHeight(0,0),12);scene.add(avatar);
 let weatherMode=0,nightMode=false,energy=100,crystalCount=0;
 const rainPositions=new Float32Array(360*3);for(let i=0;i<360;i++){rainPositions[i*3]=(rand()-.5)*180;rainPositions[i*3+1]=rand()*65+5;rainPositions[i*3+2]=(rand()-.5)*180}
 const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
