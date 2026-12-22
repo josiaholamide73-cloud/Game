@@ -17,14 +17,17 @@ Then open http://localhost:8000.
 ## Controls
 
 - **WASD / arrow keys:** move
-- **Shift:** move faster
+- **Shift:** sprint (uses expedition energy; energy regenerates while resting or walking)
 - **Mouse drag:** rotate the camera
 - **Space:** jump
+- **E:** scan nearby signal markers or collect energy crystals
+- **Weather button:** cycle clear, rain and mist
+- **Time button:** switch between day and night
 - **Mobile:** left joystick to move, drag the world to look, JUMP and SCAN buttons
 
 ## Objective
 
-Explore the Greenwild and find all five glowing signal markers. Approach a marker and press **SCAN** (or use the scan button on mobile).
+Explore the Greenwild and find all five glowing signal markers and collect eight energy crystals. Approach a marker and press **SCAN** (or use the scan button on mobile).
 
 ## Hosting on GitHub Pages
 
@@ -36,4 +39,4 @@ Explore the Greenwild and find all five glowing signal markers. Approach a marke
 
 ## Notes
 
-This is a first playable browser prototype. It uses procedural geometry and real-time lighting, with Three.js loaded from jsDelivr. High-end photorealism requires dedicated character/environment assets, texture maps, animation work, and further performance testing across devices.
+This is a first playable browser prototype. It uses procedural geometry and real-time lighting, with Three.js loaded from jsDelivr. The current build also includes weather modes, a day/night toggle, collectible energy crystals, and a sprint energy meter. High-end photorealism requires dedicated character/environment assets, texture maps, animation work, and further performance testing across devices.
