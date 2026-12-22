@@ -1,0 +1,11 @@
+{
+  "name": "AETHER: Wild Frontier",
+  "short_name": "AETHER",
+  "description": "Explore the Greenwild in an open-world adventure.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07131b",
+  "theme_color": "#07131b"
+}
