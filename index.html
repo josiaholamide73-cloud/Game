@@ -1,134 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07131b"><link rel="manifest" href="./manifest.json"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"><title>AETHER: Wild Frontier</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101820">
+<title>Game Offline</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,Segoe UI,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07131b;color:#fff}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:12px;letter-spacing:.32em;color:#b8d6d2;font-weight:800}.brand b{display:block;font-size:23px;letter-spacing:.14em;color:#fff;margin-top:4px}.panel{background:linear-gradient(135deg,#0b1c25dd,#102b30bb);border:1px solid #ffffff25;border-radius:14px;padding:11px 14px;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0005}.stat{font-size:10px;letter-spacing:.15em;color:#9bb5b5}.stat strong{display:block;font-size:15px;letter-spacing:0;color:#fff;margin-top:3px}.topright{display:flex;gap:8px}.mission{position:absolute;left:20px;top:105px;max-width:260px}.mission h3{margin:0 0 5px;font-size:11px;letter-spacing:.16em;color:#a7d7c9}.mission p{margin:0;font-size:13px;color:#e1ece9;line-height:1.45}.crosshair{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.65}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#fff9}.crosshair:before{width:1px;height:22px;left:10px}.crosshair:after{height:1px;width:22px;top:10px}.bottom{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-end}.hint{font-size:11px;color:#c1d0ce;line-height:1.6}.hint b{color:white}.controls{display:flex;gap:10px;align-items:flex-end;pointer-events:auto}.action{width:58px;height:58px;border-radius:50%;border:1px solid #d8eee766;background:#0d2935aa;color:white;font-weight:700;backdrop-filter:blur(8px);touch-action:none}.action:active{background:#5cae9b}.joystick{width:112px;height:112px;border-radius:50%;border:1px solid #d8eee755;background:#0d293577;position:relative;touch-action:none;pointer-events:auto}.stick{width:42px;height:42px;border-radius:50%;position:absolute;left:35px;top:35px;background:#d8eee799;border:1px solid #fff9}.centermsg{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 2px 10px #000;white-space:nowrap}.centermsg small{letter-spacing:.25em;color:#b7d9d1;font-size:10px}.centermsg h1{font-size:clamp(24px,4vw,42px);letter-spacing:.1em;margin:7px 0}.centermsg p{font-size:12px;color:#d6e4e0;margin:0}.loading{position:fixed;inset:0;background:#07131b;display:grid;place-items:center;z-index:10;transition:opacity .8s}.loading.hide{opacity:0;pointer-events:none}.loadbox{text-align:center}.loadbox strong{font-size:30px;letter-spacing:.2em}.loadbox span{display:block;color:#8db9ae;font-size:10px;letter-spacing:.35em;margin-top:10px}.bar{width:180px;height:2px;background:#23434a;margin:22px auto;overflow:hidden}#loadBar{display:block;width:0;height:100%;background:#8ed4bd;transition:width .18s ease}#start{pointer-events:auto;border:1px solid #9ed8c6;background:#b9e7d4;color:#082027;border-radius:30px;padding:12px 24px;font-weight:800;letter-spacing:.12em;margin-top:14px;cursor:pointer}#toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#0a2029dd;border:1px solid #8ed4bd66;padding:10px 18px;border-radius:20px;font-size:12px;opacity:0;transition:opacity .3s}.mobileonly{display:none}@media(max-width:700px){.top{top:12px;left:12px;right:12px}.brand b{font-size:18px}.mission{left:12px;top:88px;max-width:200px}.topright .panel{padding:8px 10px}.bottom{left:12px;right:12px;bottom:12px}.hint{max-width:135px;font-size:10px}.mobileonly{display:block}.centermsg{top:66%}.controls{gap:7px}.action{width:52px;height:52px}.joystick{width:100px;height:100px}.stick{left:29px;top:29px}}
-
-.weatherbar{position:absolute;right:20px;top:92px;display:flex;gap:7px;pointer-events:auto}
-.hudbtn{border:1px solid #ffffff35;background:#0b2029c9;color:#e6f5ef;border-radius:20px;padding:8px 12px;font-size:10px;letter-spacing:.08em;backdrop-filter:blur(10px)}
-.stamina{position:absolute;left:20px;bottom:22px;width:190px}.stamina label{font-size:9px;letter-spacing:.18em;color:#c4d7d2}.meter{height:5px;background:#ffffff35;border-radius:8px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:#a7e3c8;transition:width .12s}
-#crystals{font-size:15px}.weatherbar .hudbtn:active{background:#477f70}
-@media(max-width:700px){.weatherbar{top:80px;right:12px}.stamina{left:12px;bottom:125px;width:130px}.hudbtn{padding:7px 9px;font-size:9px}}
-
-/* Landscape-first mobile play */
-#rotatePrompt{display:none;position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at center,#173b3c,#061017 72%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px}
-#rotatePrompt .rotateIcon{font-size:58px;display:block;margin-bottom:18px;animation:tilt 1.6s ease-in-out infinite alternate}
-#rotatePrompt strong{display:block;font-size:19px;letter-spacing:.12em}
-#rotatePrompt p{font-size:13px;color:#b8d6d2;line-height:1.5;max-width:280px}
-@keyframes tilt{from{transform:rotate(-25deg)}to{transform:rotate(65deg)}}
-@media (orientation:portrait) and (max-width:900px){#rotatePrompt{display:flex}}
-@media (orientation:landscape) and (max-height:520px){
- .top{top:8px;left:12px;right:12px}.brand{font-size:9px}.brand b{font-size:16px}
- .topright{gap:5px}.topright .panel{padding:6px 8px}.stat{font-size:8px}.stat strong{font-size:11px;margin-top:1px}
- .mission{top:66px;left:12px;max-width:185px;padding:8px 10px}.mission h3{font-size:9px}.mission p{font-size:10px}
- .weatherbar{top:66px;right:12px;gap:5px}.hudbtn{padding:6px 8px;font-size:8px}
- .stamina{left:12px;bottom:10px;width:125px}.stamina label{font-size:8px}
- .bottom{left:12px;right:12px;bottom:8px}.hint{font-size:9px;line-height:1.35;max-width:130px}
- .controls{display:flex;gap:7px}.joystick{width:82px;height:82px}.stick{width:34px;height:34px;left:23px;top:23px}.action{width:46px;height:46px;font-size:10px}
- .centermsg{top:55%}.centermsg h1{font-size:clamp(20px,4vw,30px)}
-}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101820;color:#f4f6f8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;padding:24px}.panel{max-width:440px}h1{font-size:clamp(30px,8vw,48px);letter-spacing:.08em;margin:0 0 12px}p{color:#aebbc5;line-height:1.6;margin:0}
 </style>
 </head>
 <body>
-<div id="rotatePrompt"><div><span class="rotateIcon">📱</span><strong>ROTATE YOUR DEVICE</strong><p>AETHER: Wild Frontier is designed to be played in landscape mode. Turn your phone sideways to enter the world.</p></div></div>
-<div class="loading" id="loading"><div class="loadbox"><strong>AETHER</strong><span>WILD FRONTIER</span><div class="bar"><i id="loadBar"></i></div><div id="loadStatus" style="color:#9bb5b5;font-size:12px;font-weight:700;letter-spacing:.12em">LOADING 0%</div><div style="color:#9bb5b5;font-size:10px;margin-top:8px">Preparing the frontier…</div><button id="start" disabled style="opacity:.45;cursor:wait">PLEASE WAIT</button></div></div>
-<div id="hud"><div class="top"><div class="brand">FRONTIER EXPEDITION<b>AETHER</b></div><div class="topright"><div class="panel stat">REGION<strong>THE GREENWILD</strong></div><div class="panel stat">SIGNALS<strong id="discoveries">0 / 5</strong></div><div class="panel stat">CRYSTALS<strong id="crystals">0 / 8</strong></div></div></div><div class="weatherbar"><button class="hudbtn" id="weatherBtn">WEATHER: CLEAR</button><button class="hudbtn" id="timeBtn">TIME: DAY</button></div><div class="stamina"><label>EXPEDITION ENERGY</label><div class="meter"><i id="energy"></i></div></div><div class="mission panel"><h3>FIELD JOURNAL · 01</h3><p id="mission">Explore the valley and find the ancient signal markers.</p></div><div class="crosshair"></div><div class="centermsg" id="intro"><small>AN UNCHARTED WORLD AWAITS</small><h1>THE FRONTIER IS YOURS</h1><p>Explore. Discover. Find your own path.</p></div><div id="toast"></div><div class="bottom"><div class="hint"><b>MOVE</b> WASD / ARROW KEYS<br><b>LOOK</b> DRAG / MOUSE<br><b>JUMP</b> SPACE · <b>SCAN</b> E<br><span class="mobileonly">Use the left pad to move</span><span class="mobileonly"> · Right buttons to jump</span></div><div class="controls mobileonly"><div class="joystick" id="joy"><div class="stick" id="stick"></div></div><button class="action" id="jump">JUMP</button><button class="action" id="scan">SCAN</button></div></div></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-let loadProgress=0;const loadTimer=setInterval(()=>{const ready=window.aetherReady===true;loadProgress=ready?100:Math.min(94,loadProgress+(loadProgress<75?6:loadProgress<90?2.5:1));document.getElementById('loadBar').style.width=loadProgress+'%';document.getElementById('loadStatus').textContent='LOADING '+Math.floor(loadProgress)+'%';if(ready){clearInterval(loadTimer);document.getElementById('start').disabled=false;document.getElementById('start').style.opacity='1';document.getElementById('start').style.cursor='pointer';document.getElementById('start').textContent='ENTER THE WORLD'}},90);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab9c0);scene.fog=new THREE.FogExp2(0x9ab9c0,.008);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);const renderer=new THREE.WebGLRenderer({antialias:innerWidth>900,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1:1.35));renderer.shadowMap.enabled=innerWidth>900;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.prepend(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xc9e5ee,0x35452e,2.0));const sun=new THREE.DirectionalLight(0xffe0b5,3.2);sun.position.set(-80,120,50);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
-const mat=(c,r=.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const groundMat=mat(0x557a4b);const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-function terrainHeight(x,z){return Math.sin(x*.025)*2.4+Math.cos(z*.021)*3+Math.sin((x+z)*.014)*3.5+Math.max(0,Math.abs(x)-85)*.17+Math.max(0,Math.abs(z)-95)*.12}
-const geo=new THREE.PlaneGeometry(600,600,72,72);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,terrainHeight(x,z))}geo.computeVertexNormals();ground.geometry.dispose();ground.geometry=geo;
-const groundColors=[0x476a43,0x5b794b,0x6c8051];const pos=geo.attributes.position;const colors=[];for(let i=0;i<pos.count;i++){let h=pos.getY(i);let c=new THREE.Color(h>7?0x737d72:h>3?0x5e7650:groundColors[1]);colors.push(c.r,c.g,c.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));ground.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
-let seed=812;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-function addTreeInstances(){const count=240,trunkGeo=new THREE.CylinderGeometry(.18,.28,2.7,6),crownGeo=[new THREE.ConeGeometry(1.7,3.2,6),new THREE.ConeGeometry(1.48,2.95,6),new THREE.ConeGeometry(1.26,2.7,6)],trunkMat=mat(0x60442e),crownMats=[mat(0x244c39),mat(0x2e6040),mat(0x397348)],trunks=new THREE.InstancedMesh(trunkGeo,trunkMat,count),crowns=crownGeo.map((g,i)=>new THREE.InstancedMesh(g,crownMats[i],count)),dummy=new THREE.Object3D();let n=0;for(let i=0;i<count;i++){let x=(rand()-.5)*470,z=(rand()-.5)*470;if(Math.abs(x)<20&&Math.abs(z)<28)continue;if(Math.abs(x)<38&&Math.abs(z)<80)continue;let s=.65+rand()*.9,y=terrainHeight(x,z);dummy.position.set(x,y+1.35*s,z);dummy.scale.setScalar(s);dummy.updateMatrix();trunks.setMatrixAt(n,dummy.matrix);for(let j=0;j<3;j++){dummy.position.set(x,y+(3.2+j*.8)*s,z);dummy.scale.setScalar(s);dummy.updateMatrix();crowns[j].setMatrixAt(n,dummy.matrix)}n++}trunks.count=n;trunks.castShadow=true;trunks.receiveShadow=true;scene.add(trunks);for(const mesh of crowns){mesh.count=n;mesh.castShadow=true;scene.add(mesh)}}addTreeInstances();
-// distant ridges
-for(let i=0;i<18;i++){let a=i/18*Math.PI*2,r=220+rand()*25,x=Math.cos(a)*r,z=Math.sin(a)*r;let h=45+rand()*60;const m=new THREE.Mesh(new THREE.ConeGeometry(35+rand()*25,h,5),mat(0x647a7a,1));m.position.set(x,h/2-5,z);m.rotation.y=rand()*3;m.castShadow=true;scene.add(m)}
-// river with layered translucent surface
-const water=new THREE.Mesh(new THREE.PlaneGeometry(25,260,1,1),new THREE.MeshPhysicalMaterial({color:0x3e8f9a,roughness:.17,metalness:.18,transparent:true,opacity:.88,clearcoat:1}));water.rotation.x=-Math.PI/2;water.rotation.z=.16;water.position.set(34,terrainHeight(34,0)+.2,0);scene.add(water);
-const bankMat=mat(0x8a8961);for(let side of [-1,1]){const bank=new THREE.Mesh(new THREE.BoxGeometry(5,1,270),bankMat);bank.position.set(34+side*15,terrainHeight(34,0)+.1,0);bank.rotation.y=.16;scene.add(bank)}
-// path
-const path=new THREE.Mesh(new THREE.PlaneGeometry(9,310),mat(0x89785a));path.rotation.x=-Math.PI/2;path.position.set(-8,terrainHeight(-8,0)+.07,0);scene.add(path);
-// stones
-{const rockGeo=new THREE.DodecahedronGeometry(1,0),rockMesh=new THREE.InstancedMesh(rockGeo,mat(0x777d75),55),dummy=new THREE.Object3D();let n=0;for(let i=0;i<55;i++){let x=(rand()-.5)*150,z=(rand()-.5)*220;if(Math.abs(x)<14)continue;let s=.5+rand()*1.5;dummy.position.set(x,terrainHeight(x,z)+.3,z);dummy.scale.set(s,s*(.5+rand()),s);dummy.rotation.set(rand(),rand(),rand());dummy.updateMatrix();rockMesh.setMatrixAt(n++,dummy.matrix)}rockMesh.count=n;rockMesh.castShadow=true;scene.add(rockMesh)}
-// expedition hut
-const hut=new THREE.Group();const wood=mat(0x795338),roof=mat(0x384e48);const base=new THREE.Mesh(new THREE.BoxGeometry(9,5,7),wood);base.position.y=2.5;base.castShadow=true;hut.add(base);const roofMesh=new THREE.Mesh(new THREE.ConeGeometry(7,3,4),roof);roofMesh.rotation.y=Math.PI/4;roofMesh.position.y=6.4;roofMesh.castShadow=true;hut.add(roofMesh);hut.position.set(-35,terrainHeight(-35,-45),-45);scene.add(hut);
-const beaconMat=new THREE.MeshStandardMaterial({color:0x9be6d0,emissive:0x42c9a3,emissiveIntensity:2});
-const markers=[];for(let i=0;i<5;i++){let a=i*1.256,r=58+rand()*35,x=Math.cos(a)*r-10,z=Math.sin(a)*r-5;let g=new THREE.Group();let pillar=new THREE.Mesh(new THREE.CylinderGeometry(.55,.8,3.5,6),mat(0x536b69,.45,.4));pillar.position.y=1.75;g.add(pillar);let orb=new THREE.Mesh(new THREE.OctahedronGeometry(.75),beaconMat);orb.position.y=4.2;g.add(orb);g.position.set(x,terrainHeight(x,z),z);scene.add(g);markers.push({g,orb,found:false})}
-const crystals=[];const crystalMat=new THREE.MeshStandardMaterial({color:0x8fffe0,emissive:0x21bda0,emissiveIntensity:1.5,metalness:.35,roughness:.2});
-for(let i=0;i<8;i++){let a=i*2.399,r=35+rand()*80,x=Math.cos(a)*r,z=Math.sin(a)*r-15;let c=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),crystalMat);c.position.set(x,terrainHeight(x,z)+1.5,z);c.castShadow=true;scene.add(c);crystals.push({mesh:c,taken:false})}
-
-// Enhanced human adventurer with procedural fabric, leather and skin surface detail.
-function makeSurface(base,kind){const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);let s=kind==='fabric'?22:kind==='leather'?14:8;for(let i=0;i<1800;i++){const v=Math.floor(Math.random()*s),x=Math.random()*256,y=Math.random()*256;ctx.fillStyle='rgba('+ (kind==='skin'?'190,125,91':kind==='leather'?'190,160,115':'210,220,205')+','+(Math.random()*.12)+')';ctx.fillRect(x,y,kind==='fabric'?1.5:2,kind==='fabric'?3:2)}if(kind==='fabric'){ctx.strokeStyle='rgba(220,235,220,.10)';ctx.lineWidth=1;for(let i=0;i<256;i+=7){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,256);ctx.stroke()}}const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);tex.colorSpace=THREE.SRGBColorSpace;return tex}
-const skinTex=makeSurface('#986044','skin'),fabricTex=makeSurface('#263f3b','fabric'),pantsTex=makeSurface('#28343a','fabric'),leatherTex=makeSurface('#57432e','leather');
-const skin=new THREE.MeshStandardMaterial({color:0xffffff,map:skinTex,roughness:.88}),skinLight=mat(0xb87955,.82),cloth=new THREE.MeshStandardMaterial({color:0xffffff,map:fabricTex,roughness:.96}),clothLight=mat(0x42645a,.9),pants=new THREE.MeshStandardMaterial({color:0xffffff,map:pantsTex,roughness:.98}),boots=mat(0x171f20,.84),hair=mat(0x171614,.95),strapMat=new THREE.MeshStandardMaterial({color:0xffffff,map:leatherTex,roughness:.9}),eyeMat=mat(0x171b1b,.5),stitch=mat(0xb7a078,.9);
-const avatar=new THREE.Group();
-function humanMesh(geometry,material,parent,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(geometry,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function limb(parent,material,r1,r2,length,x,y,z){return humanMesh(new THREE.CapsuleGeometry((r1+r2)*.5,length,7,12),material,parent,x,y,z,r1/((r1+r2)*.5),1,r2/((r1+r2)*.5))}
-humanMesh(new THREE.CylinderGeometry(.36,.47,.82,20),cloth,avatar,0,1.62,0,1,1,.76);
-humanMesh(new THREE.SphereGeometry(.4,24,18),cloth,avatar,0,1.24,0,1,.62,.8);
-humanMesh(new THREE.BoxGeometry(.13,.88,.13),strapMat,avatar,.29,1.67,.13,.85,1,1);humanMesh(new THREE.BoxGeometry(.13,.88,.13),strapMat,avatar,-.29,1.67,.13,.85,1,1);
-humanMesh(new THREE.BoxGeometry(.52,.14,.1),clothLight,avatar,0,1.94,.29);
-humanMesh(new THREE.BoxGeometry(.26,.12,.035),stitch,avatar,0,1.55,.31);
-for(let side of [-1,1]){humanMesh(new THREE.SphereGeometry(.055,12,10),stitch,avatar,side*.17,1.55,.33);humanMesh(new THREE.BoxGeometry(.045,.28,.035),stitch,avatar,side*.22,1.75,.32)}
-humanMesh(new THREE.CylinderGeometry(.14,.16,.22,16),skin,avatar,0,2.13,0);
-const headGroup=new THREE.Group();headGroup.position.set(0,2.48,.015);avatar.add(headGroup);
-humanMesh(new THREE.SphereGeometry(.34,32,24),skin,headGroup,0,0,0,.88,1.12,.9);
-humanMesh(new THREE.SphereGeometry(.35,24,16,0,Math.PI*2,0,Math.PI*.58),hair,headGroup,0,.12,-.025,1,1,.98);
-humanMesh(new THREE.SphereGeometry(.18,18,12),hair,headGroup,0,.25,.14,1.15,.55,.65);
-for(const side of [-1,1]){
- humanMesh(new THREE.SphereGeometry(.075,14,12),skinLight,headGroup,side*.29,-.01,0,1,.9,.7);
- humanMesh(new THREE.SphereGeometry(.04,12,10),eyeMat,headGroup,side*.13,.035,.286,.9,1,.55);
- humanMesh(new THREE.SphereGeometry(.018,10,8),mat(0xe8e2d2),headGroup,side*.13,.045,.307);
- humanMesh(new THREE.SphereGeometry(.09,12,8),hair,headGroup,side*.13,.105,.26,.9,.28,.3);
+<main class="panel">
+<h1>GAME OFFLINE</h1>
+<p>This game is currently unavailable. Thanks for visiting.</p>
+</main>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(registrations => registrations.forEach(registration => registration.unregister()));
 }
-humanMesh(new THREE.ConeGeometry(.06,.13,10),skinLight,headGroup,0,-.025,.31,1,1,.8);
-humanMesh(new THREE.SphereGeometry(.075,12,8),skinLight,headGroup,0,-.09,.29,.9,.55,.65);
-humanMesh(new THREE.BoxGeometry(.15,.025,.025),mat(0x512d27),headGroup,0,-.17,.282);
-const pack=new THREE.Group();avatar.add(pack);humanMesh(new THREE.BoxGeometry(.62,.78,.32),strapMat,pack,0,0,0);humanMesh(new THREE.BoxGeometry(.48,.24,.35),mat(0x34483b),pack,0,-.18,.02);humanMesh(new THREE.BoxGeometry(.42,.08,.36),stitch,pack,0,-.29,.02);humanMesh(new THREE.CylinderGeometry(.055,.055,.48,10),strapMat,pack,0,.05,-.18);pack.position.set(0,1.68,-.43);
-const legs=[],arms=[];
-for(const s of [-1,1]){
- const leg=new THREE.Group();leg.position.set(s*.22,1.03,0);avatar.add(leg);
- humanMesh(new THREE.SphereGeometry(.2,16,14),pants,leg,0,-.08,0,1,.95,1);
- limb(leg,pants,.18,.17,.53,0,-.37,0);
- humanMesh(new THREE.SphereGeometry(.16,16,12),pants,leg,0,-.65,0,1,.9,1);
- limb(leg,pants,.135,.14,.5,0,-.91,.015);
- humanMesh(new THREE.BoxGeometry(.31,.2,.49),boots,leg,0,-1.2,.12);
- humanMesh(new THREE.BoxGeometry(.32,.045,.5),mat(0x343b38),leg,0,-1.3,.12);
- for(let j=0;j<3;j++)humanMesh(new THREE.BoxGeometry(.19,.018,.018),stitch,leg,0,-1.12+j*.045,.37);
- legs.push(leg);
- const arm=new THREE.Group();arm.position.set(s*.49,1.91,0);avatar.add(arm);
- humanMesh(new THREE.SphereGeometry(.2,16,12),cloth,arm,0,-.06,0,1,.95,1);
- limb(arm,cloth,.18,.16,.47,0,-.3,0);
- humanMesh(new THREE.SphereGeometry(.16,14,12),clothLight,arm,0,-.55,.005,1,.9,1);
- limb(arm,skin,.13,.12,.43,0,-.79,.025);
- humanMesh(new THREE.SphereGeometry(.14,16,12),skinLight,arm,0,-1.04,.045,1,.8,.9);
- humanMesh(new THREE.BoxGeometry(.28,.11,.12),clothLight,arm,0,-.61,.02);
- arms.push(arm);
+if ('caches' in window) {
+  caches.keys().then(names => names.filter(name => name.startsWith('aether-wild-frontier')).forEach(name => caches.delete(name)));
 }
-avatar.position.set(0,terrainHeight(0,0),12);scene.add(avatar);
-let weatherMode=0,nightMode=false,energy=100,crystalCount=0;
-const rainPositions=new Float32Array(360*3);for(let i=0;i<360;i++){rainPositions[i*3]=(rand()-.5)*180;rainPositions[i*3+1]=rand()*65+5;rainPositions[i*3+2]=(rand()-.5)*180}
-const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
-const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xc5e6ee,size:.13,transparent:true,opacity:.7}));rain.visible=false;scene.add(rain);
-const weatherNames=['CLEAR','RAIN','MIST'];function setWeather(){weatherMode=(weatherMode+1)%3;rain.visible=weatherMode===1;scene.fog.density=weatherMode===2?.018:.008;scene.fog.color.set(weatherMode===2?0x879b9d:nightMode?0x101b31:0x9ab9c0);scene.background.copy(scene.fog.color);document.getElementById('weatherBtn').textContent='WEATHER: '+weatherNames[weatherMode];showToast('Weather changed: '+weatherNames[weatherMode].toLowerCase())}
-function setTime(){nightMode=!nightMode;document.getElementById('timeBtn').textContent='TIME: '+(nightMode?'NIGHT':'DAY');sun.intensity=nightMode?.55:3.2;sun.color.set(nightMode?0x9bbcff:0xffe0b5);scene.fog.color.set(nightMode?0x101b31:weatherMode===2?0x879b9d:0x9ab9c0);scene.background.copy(scene.fog.color);showToast(nightMode?'Night has fallen over the Greenwild':'Daylight returns to the valley')}
-document.getElementById('weatherBtn').addEventListener('click',setWeather);document.getElementById('timeBtn').addEventListener('click',setTime);
-
-const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let yaw=0,pitch=.16,velocityY=0,onGround=true,moveX=0,moveY=0,lookTouch=null,started=false,found=0,toastTimer;const joy=document.getElementById('joy'),stick=document.getElementById('stick');function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,2200)}
-function jump(){if(onGround&&started){velocityY=8;onGround=false}}document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});document.getElementById('scan').addEventListener('pointerdown',e=>{e.preventDefault();scan()});addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e')scan();if(e.code==='Space')jump()});
-function scan(){let nearestCrystal=null,crystalDist=1e9;for(const c of crystals){let d=avatar.position.distanceTo(c.mesh.position);if(!c.taken&&d<crystalDist){crystalDist=d;nearestCrystal=c}}if(nearestCrystal&&crystalDist<5){nearestCrystal.taken=true;nearestCrystal.mesh.visible=false;crystalCount++;document.getElementById('crystals').textContent=crystalCount+' / 8';showToast('ENERGY CRYSTAL COLLECTED · '+crystalCount+'/8');return}let nearest=null,dist=1e9;for(const m of markers){let d=avatar.position.distanceTo(m.g.position);if(!m.found&&d<dist){dist=d;nearest=m}}if(nearest&&dist<13){nearest.found=true;found++;document.getElementById('discoveries').textContent=found+' / 5';document.getElementById('mission').textContent=found===5?'All signal markers found. The valley has revealed its secrets.':'Signal marker recovered. '+(5-found)+' remain hidden in the wild.';showToast(found===5?'EXPEDITION COMPLETE · FRONTIER MAPPED':'SIGNAL MARKER DISCOVERED')}else showToast('No signal nearby. Explore the valley.')}
-let joyId=null;joy?.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);updateJoy(e)});joy?.addEventListener('pointermove',e=>{if(e.pointerId===joyId)updateJoy(e)});function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.min(1,Math.hypot(dx,dy)/38),a=Math.atan2(dy,dx);moveX=Math.cos(a)*d;moveY=-Math.sin(a)*d;stick.style.transform='translate('+moveX*30+'px,'+(-moveY*30)+'px)'}function releaseJoy(){joyId=null;moveX=moveY=0;stick.style.transform=''}joy?.addEventListener('pointerup',releaseJoy);joy?.addEventListener('pointercancel',releaseJoy);
-let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)}else if(e.clientY<innerHeight*.65){lookTouch={id:e.pointerId,x:e.clientX,y:e.clientY}}});renderer.domElement.addEventListener('pointermove',e=>{if(dragging||lookTouch?.id===e.pointerId){let dx=e.clientX-(dragging?lastX:lookTouch.x),dy=e.clientY-(dragging?lastY:lookTouch.y);yaw-=dx*.004;pitch=Math.max(-.15,Math.min(.65,pitch+dy*.002));lastX=e.clientX;lastY=e.clientY;if(lookTouch){lookTouch.x=e.clientX;lookTouch.y=e.clientY}}});renderer.domElement.addEventListener('pointerup',()=>{dragging=false;lookTouch=null});renderer.domElement.addEventListener('pointercancel',()=>{dragging=false;lookTouch=null});
-document.getElementById('start').onclick=async()=>{started=true;try{if(innerWidth<innerHeight&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(err){}document.getElementById('loading').classList.add('hide');document.getElementById('intro').style.opacity=0;showToast('Welcome to the Greenwild. Your expedition begins.');};
-const clock=new THREE.Clock();const camTarget=new THREE.Vector3();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;for(const m of markers){m.orb.rotation.y+=dt*.8;m.orb.position.y=4.2+Math.sin(time*2+m.g.position.x)*.22}for(const c of crystals){if(!c.taken){c.mesh.rotation.y+=dt*1.3;c.mesh.position.y=terrainHeight(c.mesh.position.x,c.mesh.position.z)+1.5+Math.sin(time*2+c.mesh.position.x)*.25}}if(rain.visible){const rp=rainGeo.attributes.position;for(let i=0;i<rp.count;i++){rp.setY(i,rp.getY(i)-dt*32);if(rp.getY(i)<0){rp.setY(i,55);rp.setX(i,avatar.position.x+(rand()-.5)*160);rp.setZ(i,avatar.position.z+(rand()-.5)*160)}}rp.needsUpdate=true}if(started){let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+moveX,iz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)+moveY;let len=Math.hypot(ix,iz);if(len>1){ix/=len;iz/=len}let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),dir=forward.multiplyScalar(iz).add(right.multiplyScalar(ix));let sprint=keys.shift&&len>.1&&energy>1;let speed=sprint?10:6.2;energy=THREE.MathUtils.clamp(energy+(sprint?-26:17)*dt,0,100);document.getElementById('energy').style.width=energy+'%';if(len>.1){avatar.position.addScaledVector(dir,dt*speed);avatar.rotation.y=Math.atan2(dir.x,dir.z);let swing=Math.sin(time*10)*.55*len;legs[0].rotation.x=swing;legs[1].rotation.x=-swing;arms[0].rotation.x=-swing*.8;arms[1].rotation.x=swing*.8}else{legs.forEach(l=>l.rotation.x*=.8);arms.forEach(l=>l.rotation.x*=.8)}velocityY-=20*dt;avatar.position.y+=velocityY*dt;let floor=terrainHeight(avatar.position.x,avatar.position.z);if(avatar.position.y<floor){avatar.position.y=floor;velocityY=0;onGround=true}avatar.position.x=THREE.MathUtils.clamp(avatar.position.x,-275,275);avatar.position.z=THREE.MathUtils.clamp(avatar.position.z,-275,275);camTarget.set(avatar.position.x+Math.sin(yaw)*9,avatar.position.y+5.1+pitch*7,avatar.position.z+Math.cos(yaw)*9);camera.position.lerp(camTarget,1-Math.pow(.001,dt));camera.lookAt(avatar.position.x,avatar.position.y+1.4,avatar.position.z);sun.position.set(avatar.position.x-80,120,avatar.position.z+50);sun.target.position.copy(avatar.position);sun.target.updateMatrixWorld();}else{camera.position.set(0,30,55);camera.lookAt(0,0,0)}renderer.render(scene,camera)}
-if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Offline cache setup unavailable',err));}
-window.aetherReady=true;animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1:1.35))});
-</script></body></html>
+</script>
+</body>
+</html>
