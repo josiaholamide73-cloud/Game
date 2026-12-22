@@ -64,33 +64,53 @@ const markers=[];for(let i=0;i<5;i++){let a=i*1.256,r=58+rand()*35,x=Math.cos(a)
 const crystals=[];const crystalMat=new THREE.MeshStandardMaterial({color:0x8fffe0,emissive:0x21bda0,emissiveIntensity:1.5,metalness:.35,roughness:.2});
 for(let i=0;i<8;i++){let a=i*2.399,r=35+rand()*80,x=Math.cos(a)*r,z=Math.sin(a)*r-15;let c=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0),crystalMat);c.position.set(x,terrainHeight(x,z)+1.5,z);c.castShadow=true;scene.add(c);crystals.push({mesh:c,taken:false})}
 
-// Detailed expedition character: shaped clothing, face, hair, layered limbs and gear.
+// Enhanced human adventurer with procedural fabric, leather and skin surface detail.
+function makeSurface(base,kind){const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);let s=kind==='fabric'?22:kind==='leather'?14:8;for(let i=0;i<1800;i++){const v=Math.floor(Math.random()*s),x=Math.random()*256,y=Math.random()*256;ctx.fillStyle='rgba('+ (kind==='skin'?'190,125,91':kind==='leather'?'190,160,115':'210,220,205')+','+(Math.random()*.12)+')';ctx.fillRect(x,y,kind==='fabric'?1.5:2,kind==='fabric'?3:2)}if(kind==='fabric'){ctx.strokeStyle='rgba(220,235,220,.10)';ctx.lineWidth=1;for(let i=0;i<256;i+=7){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,256);ctx.stroke()}}const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);tex.colorSpace=THREE.SRGBColorSpace;return tex}
+const skinTex=makeSurface('#986044','skin'),fabricTex=makeSurface('#263f3b','fabric'),pantsTex=makeSurface('#28343a','fabric'),leatherTex=makeSurface('#57432e','leather');
+const skin=new THREE.MeshStandardMaterial({color:0xffffff,map:skinTex,roughness:.88}),skinLight=mat(0xb87955,.82),cloth=new THREE.MeshStandardMaterial({color:0xffffff,map:fabricTex,roughness:.96}),clothLight=mat(0x42645a,.9),pants=new THREE.MeshStandardMaterial({color:0xffffff,map:pantsTex,roughness:.98}),boots=mat(0x171f20,.84),hair=mat(0x171614,.95),strapMat=new THREE.MeshStandardMaterial({color:0xffffff,map:leatherTex,roughness:.9}),eyeMat=mat(0x171b1b,.5),stitch=mat(0xb7a078,.9);
 const avatar=new THREE.Group();
-const skin=mat(0x9b6245,.82),skinLight=mat(0xb87955,.8),cloth=mat(0x263f3b,.88),clothLight=mat(0x42645a,.9),pants=mat(0x28343a,.95),boots=mat(0x171f20,.85),hair=mat(0x171614,.95),strapMat=mat(0x9b8055,.9),eyeMat=mat(0x171b1b,.5);
 function humanMesh(geometry,material,parent,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(geometry,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function limb(parent,material,r1,r2,length,x,y,z){const o=humanMesh(new THREE.CapsuleGeometry((r1+r2)*.5,length,6,10),material,parent,x,y,z,r1/((r1+r2)*.5),1,r2/((r1+r2)*.5));return o}
-humanMesh(new THREE.CylinderGeometry(.36,.48,.83,12),cloth,avatar,0,1.62,0,1,1,.72);
-humanMesh(new THREE.SphereGeometry(.39,20,16),cloth,avatar,0,1.23,0,1,.62,.78);
-humanMesh(new THREE.BoxGeometry(.12,.82,.13),strapMat,avatar,.29,1.68,.13,.8,1,1);
-humanMesh(new THREE.BoxGeometry(.12,.82,.13),strapMat,avatar,-.29,1.68,.13,.8,1,1);
-humanMesh(new THREE.BoxGeometry(.52,.13,.1),clothLight,avatar,0,1.93,.28);
-humanMesh(new THREE.CylinderGeometry(.14,.16,.22,12),skin,avatar,0,2.13,0);
+function limb(parent,material,r1,r2,length,x,y,z){return humanMesh(new THREE.CapsuleGeometry((r1+r2)*.5,length,7,12),material,parent,x,y,z,r1/((r1+r2)*.5),1,r2/((r1+r2)*.5))}
+humanMesh(new THREE.CylinderGeometry(.36,.47,.82,20),cloth,avatar,0,1.62,0,1,1,.76);
+humanMesh(new THREE.SphereGeometry(.4,24,18),cloth,avatar,0,1.24,0,1,.62,.8);
+humanMesh(new THREE.BoxGeometry(.13,.88,.13),strapMat,avatar,.29,1.67,.13,.85,1,1);humanMesh(new THREE.BoxGeometry(.13,.88,.13),strapMat,avatar,-.29,1.67,.13,.85,1,1);
+humanMesh(new THREE.BoxGeometry(.52,.14,.1),clothLight,avatar,0,1.94,.29);
+humanMesh(new THREE.BoxGeometry(.26,.12,.035),stitch,avatar,0,1.55,.31);
+for(let side of [-1,1]){humanMesh(new THREE.SphereGeometry(.055,12,10),stitch,avatar,side*.17,1.55,.33);humanMesh(new THREE.BoxGeometry(.045,.28,.035),stitch,avatar,side*.22,1.75,.32)}
+humanMesh(new THREE.CylinderGeometry(.14,.16,.22,16),skin,avatar,0,2.13,0);
 const headGroup=new THREE.Group();headGroup.position.set(0,2.48,.015);avatar.add(headGroup);
-humanMesh(new THREE.SphereGeometry(.34,24,20),skin,headGroup,0,0,0,.88,1.12,.88);
-humanMesh(new THREE.SphereGeometry(.345,20,12,0,Math.PI*2,0,Math.PI*.57),hair,headGroup,0,.12,-.025,1,1,.98);
-humanMesh(new THREE.BoxGeometry(.25,.08,.12),hair,headGroup,0,.29,.14,1.15,.7,1);
+humanMesh(new THREE.SphereGeometry(.34,32,24),skin,headGroup,0,0,0,.88,1.12,.9);
+humanMesh(new THREE.SphereGeometry(.35,24,16,0,Math.PI*2,0,Math.PI*.58),hair,headGroup,0,.12,-.025,1,1,.98);
+humanMesh(new THREE.SphereGeometry(.18,18,12),hair,headGroup,0,.25,.14,1.15,.55,.65);
 for(const side of [-1,1]){
- humanMesh(new THREE.SphereGeometry(.075,12,10),skinLight,headGroup,side*.29,-.01,0,1,.9,.7);
- humanMesh(new THREE.SphereGeometry(.035,10,8),eyeMat,headGroup,side*.13,.035,.286,.8,1,.55);
- humanMesh(new THREE.SphereGeometry(.026,10,8),mat(0xf0dfc5),headGroup,side*.13,.044,.305,.7,1,.5);
+ humanMesh(new THREE.SphereGeometry(.075,14,12),skinLight,headGroup,side*.29,-.01,0,1,.9,.7);
+ humanMesh(new THREE.SphereGeometry(.04,12,10),eyeMat,headGroup,side*.13,.035,.286,.9,1,.55);
+ humanMesh(new THREE.SphereGeometry(.018,10,8),mat(0xe8e2d2),headGroup,side*.13,.045,.307);
+ humanMesh(new THREE.SphereGeometry(.09,12,8),hair,headGroup,side*.13,.105,.26,.9,.28,.3);
 }
-humanMesh(new THREE.ConeGeometry(.065,.14,8),skinLight,headGroup,0,-.025,.31,1,1,.8);
-humanMesh(new THREE.BoxGeometry(.18,.035,.035),mat(0x4d2b24),headGroup,0,-.16,.286);
-const pack=new THREE.Group();avatar.add(pack);humanMesh(new THREE.BoxGeometry(.58,.72,.3),mat(0x57452f),pack,0,0,0);humanMesh(new THREE.BoxGeometry(.42,.18,.32),strapMat,pack,0,-.2,.015);pack.position.set(0,1.68,-.42);
+humanMesh(new THREE.ConeGeometry(.06,.13,10),skinLight,headGroup,0,-.025,.31,1,1,.8);
+humanMesh(new THREE.SphereGeometry(.075,12,8),skinLight,headGroup,0,-.09,.29,.9,.55,.65);
+humanMesh(new THREE.BoxGeometry(.15,.025,.025),mat(0x512d27),headGroup,0,-.17,.282);
+const pack=new THREE.Group();avatar.add(pack);humanMesh(new THREE.BoxGeometry(.62,.78,.32),strapMat,pack,0,0,0);humanMesh(new THREE.BoxGeometry(.48,.24,.35),mat(0x34483b),pack,0,-.18,.02);humanMesh(new THREE.BoxGeometry(.42,.08,.36),stitch,pack,0,-.29,.02);humanMesh(new THREE.CylinderGeometry(.055,.055,.48,10),strapMat,pack,0,.05,-.18);pack.position.set(0,1.68,-.43);
 const legs=[],arms=[];
 for(const s of [-1,1]){
- const leg=new THREE.Group();leg.position.set(s*.22,1.03,0);avatar.add(leg);limb(leg,pants,.19,.18,.55,0,-.31,0);humanMesh(new THREE.SphereGeometry(.18,14,12),pants,leg,0,-.62,0,1,.9,1);limb(leg,pants,.135,.14,.52,0,-.9,.015);humanMesh(new THREE.BoxGeometry(.31,.19,.48),boots,leg,0,-1.2,.12,1,1,1);humanMesh(new THREE.BoxGeometry(.32,.045,.49),mat(0x343b38),leg,0,-1.29,.12);legs.push(leg);
- const arm=new THREE.Group();arm.position.set(s*.48,1.91,0);avatar.add(arm);limb(arm,cloth,.19,.16,.48,0,-.28,0);humanMesh(new THREE.SphereGeometry(.16,14,12),clothLight,arm,0,-.52,.005,1,.9,1);limb(arm,skin,.13,.12,.43,0,-.77,.025);humanMesh(new THREE.SphereGeometry(.14,14,12),skinLight,arm,0,-1.01,.045,1,.8,.9);arms.push(arm);
+ const leg=new THREE.Group();leg.position.set(s*.22,1.03,0);avatar.add(leg);
+ humanMesh(new THREE.SphereGeometry(.2,16,14),pants,leg,0,-.08,0,1,.95,1);
+ limb(leg,pants,.18,.17,.53,0,-.37,0);
+ humanMesh(new THREE.SphereGeometry(.16,16,12),pants,leg,0,-.65,0,1,.9,1);
+ limb(leg,pants,.135,.14,.5,0,-.91,.015);
+ humanMesh(new THREE.BoxGeometry(.31,.2,.49),boots,leg,0,-1.2,.12);
+ humanMesh(new THREE.BoxGeometry(.32,.045,.5),mat(0x343b38),leg,0,-1.3,.12);
+ for(let j=0;j<3;j++)humanMesh(new THREE.BoxGeometry(.19,.018,.018),stitch,leg,0,-1.12+j*.045,.37);
+ legs.push(leg);
+ const arm=new THREE.Group();arm.position.set(s*.49,1.91,0);avatar.add(arm);
+ humanMesh(new THREE.SphereGeometry(.2,16,12),cloth,arm,0,-.06,0,1,.95,1);
+ limb(arm,cloth,.18,.16,.47,0,-.3,0);
+ humanMesh(new THREE.SphereGeometry(.16,14,12),clothLight,arm,0,-.55,.005,1,.9,1);
+ limb(arm,skin,.13,.12,.43,0,-.79,.025);
+ humanMesh(new THREE.SphereGeometry(.14,16,12),skinLight,arm,0,-1.04,.045,1,.8,.9);
+ humanMesh(new THREE.BoxGeometry(.28,.11,.12),clothLight,arm,0,-.61,.02);
+ arms.push(arm);
 }
 avatar.position.set(0,terrainHeight(0,0),12);scene.add(avatar);
 let weatherMode=0,nightMode=false,energy=100,crystalCount=0;
